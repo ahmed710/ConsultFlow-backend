@@ -1,0 +1,156 @@
+@baseUrl = https://localhost:5006/api
+
+############################
+### AUTHENTICATION
+############################
+
+### Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "passwordHash": "P@ssword123",
+  "role": "User"
+}
+
+### Login User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "passwordHash": "P@ssword123"
+}
+
+
+############################
+### WORKERS
+############################
+
+### Create Worker
+POST {{baseUrl}}/workers
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "jobTitle": "Developer",
+  "experienceYears": 5,
+  "email": "john@company.com",
+  "phone": 123456789,
+  "gender": "Male",
+  "dateOfBirth": "1995-01-01",
+  "actualDisposition": "Onsite",
+  "languages": ["English", "French"],
+  "address": "Paris",
+  "skills": ["C#", "Firebase"],
+  "certifications": ["Azure"]
+}
+
+### Get All Workers
+GET {{baseUrl}}/workers
+
+### Get Worker by ID
+GET {{baseUrl}}/workers/{{workerId}}
+
+### Update Worker
+PUT {{baseUrl}}/workers/{{workerId}}
+Content-Type: application/json
+
+{
+  "name": "John Updated",
+  "jobTitle": "Senior Developer",
+  "experienceYears": 7
+}
+
+### Delete Worker
+DELETE {{baseUrl}}/workers/{{workerId}}
+
+############################
+### MANAGERS
+############################
+
+### Create Manager
+POST {{baseUrl}}/managers
+Content-Type: application/json
+
+{
+  "name": "Alice Manager",
+  "jobTitle": "Project Manager",
+  "experienceYears": 10,
+  "projectsHistory": ["ERP", "CRM"]
+}
+
+### Get All Managers
+GET {{baseUrl}}/managers
+
+############################
+### CONSULTANTS
+############################
+
+### Create Consultant
+POST {{baseUrl}}/consultants
+Content-Type: application/json
+
+{
+  "name": "Bob Consultant",
+  "jobTitle": "Cloud Expert",
+  "experienceYears": 8,
+  "availability": "2024-06-01",
+  "availabilityStatus": 0,
+  "paperRediness": "Ready",
+  "totalWorkload": 60
+}
+
+### Get All Consultants
+GET {{baseUrl}}/consultants
+
+############################
+### PROJECTS
+############################
+
+<<<<<<< HEAD
+### Create Project
+=======
+### Create Project 
+>>>>>>> a22e910 (Initial clean commit)
+POST {{baseUrl}}/projects
+Content-Type: application/json
+
+{
+  "name": "AI Platform",
+  "clientId": "C100",
+  "idManager": "managerId",
+  "description": "ML System",
+  "startDate": "2024-01-01",
+  "endDate": "2024-12-31",
+  "status": "Active",
+  "priority": 2,
+  "riskLevel": 0.4,
+  "budget": 250000,
+  "assignedTo": ["workerId1", "workerId2"],
+  "tags": ["AI", "Cloud"]
+}
+
+### Get All Projects
+GET {{baseUrl}}/projects
+
+### Delete Project
+DELETE {{baseUrl}}/projects/{{projectId}}
+
+############################
+### SCENARIO TYPES
+############################
+
+### Create Scenario
+POST {{baseUrl}}/scenariotypes
+Content-Type: application/json
+
+{
+  "type": 1,
+  "projectId": "projectId",
+  "workerId": "workerId"
+}
+
+### Get All Scenarios
+GET {{baseUrl}}/scenariotypes

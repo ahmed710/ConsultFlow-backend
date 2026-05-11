@@ -1,0 +1,7 @@
+# Ignore Firebase service account key
+/Credentials/firestore-key.json
+
+# Ignore Visual Studio cache files
+.vs/
+bin/
+obj/
